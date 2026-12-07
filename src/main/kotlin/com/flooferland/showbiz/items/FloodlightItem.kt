@@ -38,9 +38,11 @@ class FloodlightItem(id: ResourceLocation, properties: Properties) : FancyItem(i
                 val entity = FloodlightEntity(level, floodlight)
                 placeEntity(entity, ctx)
                 entity.turn.x = roundDegrees(entity.yRot)
-                entity.updateYaw(entity.turn.x)
                 entity.supportBlock = pos
-                entity.supportBlockLoc = ctx.clickLocation
+                entity.supportBlockLoc = entity.position()
+                entity.updateYaw(entity.turn.x)
+                entity.updateState()
+                entity.supportBlockLoc?.let { entity.setFloodPos(it.x, it.y, it.z) }
                 level.addFreshEntity(entity)
                 player.setItemInHand(ctx.hand, ItemStack.EMPTY)
             }
